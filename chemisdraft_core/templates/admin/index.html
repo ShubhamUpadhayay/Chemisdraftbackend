@@ -1,0 +1,87 @@
+{% extends "admin/index.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div id="content-main">
+    
+    {% if company %}
+    <!-- Company Statistics Dashboard -->
+    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 4px solid #417690;">
+        <h2 style="margin-top: 0; color: #417690;">
+            {{ company.company_name }} (ID: {{ company.company_id }})
+        </h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+            
+            <!-- Token/Credits Card -->
+            <div style="background: white; padding: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h3 style="margin: 0 0 10px 0; color: #666; font-size: 14px; text-transform: uppercase;">Credits</h3>
+                <div style="font-size: 24px; font-weight: bold; color: #417690;">{{ total_credits|floatformat:1 }}</div>
+                <div style="font-size: 12px; color: #999; margin-top: 5px;">Total Available</div>
+            </div>
+            
+            <!-- Allocated Card -->
+            <div style="background: white; padding: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h3 style="margin: 0 0 10px 0; color: #666; font-size: 14px; text-transform: uppercase;">Allocated</h3>
+                <div style="font-size: 24px; font-weight: bold; color: #ff9800;">{{ allocated_credits|floatformat:1 }}</div>
+                <div style="font-size: 12px; color: #999; margin-top: 5px;">To Members</div>
+            </div>
+            
+            <!-- Remaining Card -->
+            <div style="background: white; padding: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h3 style="margin: 0 0 10px 0; color: #666; font-size: 14px; text-transform: uppercase;">Available</h3>
+                <div style="font-size: 24px; font-weight: bold; color: #4caf50;">{{ remaining_credits|floatformat:1 }}</div>
+                <div style="font-size: 12px; color: #999; margin-top: 5px;">For Distribution</div>
+            </div>
+            
+            <!-- Used Card -->
+            <div style="background: white; padding: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h3 style="margin: 0 0 10px 0; color: #666; font-size: 14px; text-transform: uppercase;">Used</h3>
+                <div style="font-size: 24px; font-weight: bold; color: #f44336;">{{ used_credits|floatformat:1 }}</div>
+                <div style="font-size: 12px; color: #999; margin-top: 5px;">By Members</div>
+            </div>
+            
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+            
+            <!-- Members Card -->
+            <div style="background: white; padding: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h3 style="margin: 0 0 10px 0; color: #666; font-size: 14px; text-transform: uppercase;">Members</h3>
+                <div style="font-size: 24px; font-weight: bold; color: #417690;">{{ total_members }}/{{ max_members }}</div>
+                <div style="font-size: 12px; color: #999; margin-top: 5px;">{{ available_slots }} slots available</div>
+            </div>
+            
+            <!-- Projects Card -->
+            <div style="background: white; padding: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h3 style="margin: 0 0 10px 0; color: #666; font-size: 14px; text-transform: uppercase;">Projects</h3>
+                <div style="font-size: 24px; font-weight: bold; color: #673ab7;">{{ total_projects }}</div>
+                <div style="font-size: 12px; color: #999; margin-top: 5px;">Active Projects</div>
+            </div>
+            
+            <!-- Files Card -->
+            <div style="background: white; padding: 15px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h3 style="margin: 0 0 10px 0; color: #666; font-size: 14px; text-transform: uppercase;">Files</h3>
+                <div style="font-size: 24px; font-weight: bold; color: #009688;">{{ total_files }}</div>
+                <div style="font-size: 12px; color: #999; margin-top: 5px;">Uploaded Files</div>
+            </div>
+            
+        </div>
+        
+        {% if remaining_credits < 10 %}
+        <div style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 6px; margin-top: 15px;">
+            <strong style="color: #856404;">⚠️ Low Credits Warning</strong>
+            <p style="margin: 5px 0 0 0; color: #856404;">
+                You have less than 10 credits remaining. Please contact SuperAdmin to allocate more tokens.
+            </p>
+        </div>
+        {% endif %}
+        
+    </div>
+    {% endif %}
+    
+    <!-- Default Admin Content -->
+    {{ block.super }}
+    
+</div>
+{% endblock %}
